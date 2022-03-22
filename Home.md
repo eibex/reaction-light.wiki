@@ -48,7 +48,7 @@ docker run -d \
   --restart always \
   -v /path/to/reaction-light/files:/bot/files \
   -v /path/to/reaction-light/config.ini:/bot/config.ini \
-  reaction-light
+  ghcr.io/eibex/reaction-light:latest
 ```
 
 Now the bot should be up and running. Run `rl!admin @Role` to give users with that role permission to create reaction-role messages (even administrators need it). You need to be a server administrator to use this command.
@@ -106,7 +106,7 @@ docker run -d \
   --restart always \
   -v /path/to/reaction-light/files:/bot/files \
   -v /path/to/reaction-light/config.ini:/bot/config.ini \
-  reaction-light
+  ghcr.io/eibex/reaction-light:latest
 ```
 
 _Note: If you update a docker installation with the `/bot update` command and you need to update a dependency (i.e. disnake, python), you will need to update the Docker container manually._
