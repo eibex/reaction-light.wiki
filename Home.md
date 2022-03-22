@@ -1,7 +1,7 @@
 # Reaction Light - Wiki
-[![Reaction Light Discord Server](https://img.shields.io/discord/914952998109716531?color=5865f2&logo=discord&logoColor=ffffff)](https://discord.gg/cqxZQkhhHm)
-
 _Easy to use self-hosted reaction role Discord bot written in Python._
+
+[![Reaction Light Discord Server](https://img.shields.io/discord/914952998109716531?color=5865f2&logo=discord&logoColor=ffffff)](https://discord.gg/cqxZQkhhHm)
 
 # Deployment
 You need to create a bot user on [Discord Developer Portal](https://discord.com/developers/applications/).
