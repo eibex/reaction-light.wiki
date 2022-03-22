@@ -109,7 +109,7 @@ docker run -d \
   reaction-light
 ```
 
-_Note: If you update a docker installation with the `/bot update` command, you will still be on an older version if you restart the container. Therefore, update Docker containers manually._
+_Note: If you update a docker installation with the `/bot update` command and you need to update a dependency (i.e. disnake, python), you will need to update the Docker container manually._
 
 ## Manually updating a git install
 - Navigate to the reaction-light directory
