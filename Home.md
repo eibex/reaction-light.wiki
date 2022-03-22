@@ -3,7 +3,7 @@
 
 _Easy to use self-hosted reaction role Discord bot written in Python._
 
-## Deployment
+# Deployment
 You need to create a bot user on [Discord Developer Portal](https://discord.com/developers/applications/).
 
 Once you created a bot, you will need to activate the message content intent under the bot section, as well as saving the bot token you generated for later use in this installation guide.
@@ -15,7 +15,7 @@ https://discord.com/oauth2/authorize?&client_id=CLIENT_ID&scope=bot%20applicatio
 
 On your Discord server, go to: `Server Settings > Roles` and move `Reaction Light` in a position that is above all roles that it needs to add/remove. The bot only has permission to manage the roles below its own role.
 
-### Docker
+## Docker
 Create a directory to store your configuration and database files in the location you prefer:
 ```bash
 mkdir reaction-light
@@ -53,7 +53,7 @@ docker run -d \
 
 Now the bot should be up and running. Run `rl!admin @Role` to give users with that role permission to create reaction-role messages (even administrators need it). You need to be a server administrator to use this command.
 
-### Git
+## Git
 Clone the repository using:
 ```bash
 git clone https://github.com/eibex/reaction-light.git
@@ -79,3 +79,40 @@ nohup python3 bot.py &
 ```
 
 Now the bot should be up and running. Run `rl!admin @Role` to give users with that role permission to create reaction-role messages (even administrators need it). You need to be a server administrator to use this command.
+
+# Updating
+You can view new features in the [changelog](https://github.com/eibex/reaction-light/blob/master/CHANGELOG.md).
+
+If you set a system channel in `config.ini`, your bot will check for new versions from this repository. If updates are available a message is sent briefly outlining the update process. This process varies depending on how you installed the bot.
+
+## Update a git install with a command
+Type `/bot update` to update the bot and restart it.
+
+## Manually updating a Docker installation
+First, stop and delete the reaction-light container using:
+```bash
+docker stop reaction-light && docker rm reaction-light
+```
+
+Re-pull the Docker image using:
+```bash
+docker pull ghcr.io/eibex/reaction-light:latest
+```
+
+Create and start a new container using:
+```bash
+docker run -d \
+  --name reaction-light \
+  --restart always \
+  -v /path/to/reaction-light/files:/bot/files \
+  -v /path/to/reaction-light/config.ini:/bot/config.ini \
+  reaction-light
+```
+
+_Note: If you update a docker installation with the `/bot update` command, you will still be on an older version if you restart the container. Therefore, update Docker containers manually._
+
+## Manually updating a git install
+- Navigate to the reaction-light directory
+- Run `git pull origin master`
+- Shutdown the bot by using the `/bot kill` command. You can also use `/bot restart` on Linux-based systems.
+- Start the bot again
