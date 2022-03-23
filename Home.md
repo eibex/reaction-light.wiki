@@ -17,7 +17,7 @@ On your Discord server, go to: `Server Settings > Roles` and move `Reaction Ligh
 
 ## Docker
 Create a directory to store your configuration and database files in the location you prefer:
-```bash
+```shell
 mkdir reaction-light
 cd reaction-light
 mkdir files
@@ -37,12 +37,12 @@ language = en-gb
 Replace `INSERT_YOUR_TOKEN` with the token you generated beforehand. You can change the bot's name and embed's logo (not to be mistaken with the bot's avatar) by replacing the values accordingly.
 
 You can pull the Docker image of Reaction Light from our [GitHub Packages](https://github.com/eibex/reaction-light/pkgs/container/reaction-light):
-```bash
+```shell
 docker pull ghcr.io/eibex/reaction-light:latest
 ```
 
 Once you pulled the last Docker image, you can run the container (replacing the `/path/to/reaction-light` strings with the location of your `reaction-light` directory):
-```bash
+```shell
 docker run -d \
   --name reaction-light \
   --restart always \
@@ -55,26 +55,26 @@ Now the bot should be up and running. Run `rl!admin @Role` to give users with th
 
 ## Git
 Clone the repository using:
-```bash
+```shell
 git clone https://github.com/eibex/reaction-light.git
 ```
 
 _`git` comes pre-installed on most Linux-based operating systems. On Windows, if you are not familiar with git, you can use [GitHub Desktop](https://desktop.github.com/)_
 
 While inside the `reaction-light` directory, install requirements via pip using:
-```bash
+```shell
 python3 -m pip install -r requirements.txt
 ```
 
 Run `setup.py` and follow the instructions or create a `config.ini` file (example provided in `config.ini.sample`) or edit it manually.
-```bash
+```shell
 python3 setup.py
 ```
 
 Insert the token of your bot (found at: https://discord.com/developers/applications/). You can set most of the other values via commands later (set manually `name` and `logo`, which appear in the footer of each embed).
 
 If you do not have or want to use `tmux` or `screen`, the bot can be run as a background task by using:
-```bash
+```shell
 nohup python3 bot.py &
 ```
 
@@ -92,17 +92,17 @@ _Note: If you update a docker installation with the `/bot update` command and yo
 
 ## Manually updating a Docker installation
 First, stop and delete the reaction-light container using:
-```bash
+```shell
 docker stop reaction-light && docker rm reaction-light
 ```
 
 Re-pull the Docker image using:
-```bash
+```shell
 docker pull ghcr.io/eibex/reaction-light:latest
 ```
 
 Create and start a new container using:
-```bash
+```shell
 docker run -d \
   --name reaction-light \
   --restart always \
