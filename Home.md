@@ -85,8 +85,10 @@ You can view new features in the [changelog](https://github.com/eibex/reaction-l
 
 If you set a system channel in `config.ini`, your bot will check for new versions from this repository. If updates are available a message is sent briefly outlining the update process. This process varies depending on how you installed the bot.
 
-## Update a git install with a command
+## Update a docker or git install with a command
 Type `/bot update` to update the bot and restart it.
+
+_Note: If you update a docker installation with the `/bot update` command and you need to update a dependency (i.e. disnake, python), you will need to update the Docker container manually._
 
 ## Manually updating a Docker installation
 First, stop and delete the reaction-light container using:
@@ -108,8 +110,6 @@ docker run -d \
   -v /path/to/reaction-light/config.ini:/bot/config.ini \
   ghcr.io/eibex/reaction-light:latest
 ```
-
-_Note: If you update a docker installation with the `/bot update` command and you need to update a dependency (i.e. disnake, python), you will need to update the Docker container manually._
 
 ## Manually updating a git install
 - Navigate to the reaction-light directory
