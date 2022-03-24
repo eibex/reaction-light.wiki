@@ -4,7 +4,7 @@ _Easy to use self-hosted reaction role Discord bot written in Python._
 [![Reaction Light Discord Server](https://img.shields.io/discord/914952998109716531?color=5865f2&logo=discord&logoColor=ffffff)](https://discord.gg/cqxZQkhhHm)
 
 # Deployment
-You need to create a bot user on [Discord Developer Portal](https://discord.com/developers/applications/).
+First, you need to create a bot user on [Discord Developer Portal](https://discord.com/developers/applications/).
 
 Once you created a bot, you will need to activate the message content intent under the bot section, as well as saving the bot token you generated for later use in this installation guide.
 
