@@ -111,7 +111,7 @@ docker run -d \
   ghcr.io/eibex/reaction-light:latest
 ```
 
-Remove orphaned images:
+Optionally, remove _all_ orphaned images:
 ```shell
 docker image prune -a
 ```
