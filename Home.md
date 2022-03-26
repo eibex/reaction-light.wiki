@@ -111,6 +111,11 @@ docker run -d \
   ghcr.io/eibex/reaction-light:latest
 ```
 
+Remove the orphaned image:
+```shell
+docker rmi `docker images -q --filter "dangling=true"`
+```
+
 ## Manually updating a git install
 - Navigate to the reaction-light directory
 - Run `git pull origin master`
