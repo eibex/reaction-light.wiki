@@ -18,9 +18,8 @@ On your Discord server, go to: `Server Settings > Roles` and move `Reaction Ligh
 ## Docker
 Create a directory to store your configuration and database files in the location you prefer:
 ```shell
-mkdir reaction-light
+mkdir -p reaction-light/files
 cd reaction-light
-mkdir files
 ```
 
 Inside the directory create a file named `config.ini` with the following contents:
