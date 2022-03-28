@@ -13,7 +13,7 @@ All commands require an admin role which you can set by using `/admin add` (requ
 - `/admin` adds or removes the mentioned role or role id to/from the admin list. Requires administrator permissions on the server.
 - `/bot kill` shuts down the bot.
 - `/bot restart` restarts the bot.
-- `/bot update` updates the bot and restarts it. Only works on `git clone` installations. Check the [setup](#setup) section to learn how to install with git.
+- `/bot update` updates the bot and restarts it. Only works on docker or git installations. Check the [deplyoment](https://github.com/eibex/reaction-light/wiki#deployment) section to learn how to install with docker or git.
 - `/bot version` reports the bot's current version and the latest available one from GitHub.
 
 # Usage Example
