@@ -15,6 +15,8 @@ https://discord.com/oauth2/authorize?&client_id=CLIENT_ID&scope=bot%20applicatio
 
 On your Discord server, go to: `Server Settings > Roles` and move `Reaction Light` in a position that is above all roles that it needs to add/remove. The bot only has permission to manage the roles below its own role.
 
+Continue below depending on your preferred deployment method ([Docker](https://github.com/eibex/reaction-light/wiki#docker), [Unraid](https://github.com/eibex/reaction-light/wiki#unraid), [Git](https://github.com/eibex/reaction-light/wiki#git)).
+
 ## Docker
 Create a directory to store your configuration and database files in the location you prefer:
 ```shell
@@ -28,7 +30,7 @@ Inside the directory create a file named `config.ini` with the following content
 token = INSERT_YOUR_TOKEN
 name = Reaction Light
 system_channel =
-logo = https://cdn.discordapp.com/attachments/915013456749543525/915372094785716275/reactionlight.png
+logo = https://raw.githubusercontent.com/eibex/unraid-reaction-light/master/reactionlight.png
 colour = 0xffff00
 language = en-gb
 ```
@@ -51,6 +53,27 @@ docker run -d \
 ```
 
 Now the bot should be up and running. Run `rl!admin @Role` to give users with that role permission to create reaction-role messages (even administrators need it). You need to be a server administrator to use this command.
+
+## Unraid
+Create a "config.ini" file in your Reaction Light appdata directory using the terminal and give it proper permissions (change the directory location if needed):
+```shell
+mkdir -p /mnt/user/appdata/reaction-light/files
+nano /mnt/user/appdata/reaction-light/config.ini
+```
+
+Paste in the opened window the following content:
+```config
+[server]
+token = INSERT_YOUR_TOKEN
+name = Reaction Light
+system_channel =
+logo = https://raw.githubusercontent.com/eibex/unraid-reaction-light/master/reactionlight.png
+colour = 0xffff00
+language = en-gb
+```
+Replace `INSERT_YOUR_TOKEN` with the token you generated beforehand. You can change the bot's name and embed's logo (not to be mistaken with the bot's avatar) by replacing the values accordingly. Exit the editor with `CTRL+X` and save it by typing `Y` followed by `ENTER`.
+
+Now install the bot via Unraid.
 
 ## Git
 Clone the repository using:
