@@ -30,7 +30,7 @@ Inside the directory create a file named `config.ini` with the following content
 token = INSERT_YOUR_TOKEN
 name = Reaction Light
 system_channel =
-logo = https://raw.githubusercontent.com/eibex/unraid-reaction-light/master/reactionlight.png
+logo = https://raw.githubusercontent.com/eibex/unraid-templates/master/logos/reactionlight.png
 colour = 0xffff00
 language = en-gb
 ```
@@ -67,7 +67,7 @@ Paste in the opened window the following content:
 token = INSERT_YOUR_TOKEN
 name = Reaction Light
 system_channel =
-logo = https://raw.githubusercontent.com/eibex/unraid-reaction-light/master/reactionlight.png
+logo = https://raw.githubusercontent.com/eibex/unraid-templates/master/logos/reactionlight.png
 colour = 0xffff00
 language = en-gb
 ```
