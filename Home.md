@@ -39,7 +39,7 @@ docker run -d \
   --restart always \
   -v /path/to/reaction-light/files:/bot/files \
   -v /path/to/reaction-light/config.ini:/bot/config.ini \
-  -e 'TOKEN'='INSERT_YOUR_TOKEN'
+  -e 'TOKEN'='INSERT_YOUR_TOKEN' \
   ghcr.io/eibex/reaction-light:latest
 ```
 
