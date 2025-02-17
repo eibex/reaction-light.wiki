@@ -21,18 +21,8 @@ Continue below depending on your preferred deployment method ([Docker](https://g
 Create a directory to store your configuration and database files in the location you prefer:
 ```shell
 mkdir -p reaction-light/files
+mkdir reaction-light/config
 cd reaction-light
-```
-
-Inside the directory create a file named `config.ini` with the following contents:
-```config
-[server]
-token = INSERT_YOUR_TOKEN
-name = Reaction Light
-system_channel =
-logo = https://raw.githubusercontent.com/eibex/unraid-templates/master/logos/reactionlight.png
-colour = 0xffff00
-language = en-gb
 ```
 
 Replace `INSERT_YOUR_TOKEN` with the token you generated beforehand. You can change the bot's name and embed's logo (not to be mistaken with the bot's avatar) by replacing the values accordingly.
@@ -42,38 +32,25 @@ You can pull the Docker image of Reaction Light from our [GitHub Packages](https
 docker pull ghcr.io/eibex/reaction-light:latest
 ```
 
-Once you pulled the last Docker image, you can run the container (replacing the `/path/to/reaction-light` strings with the location of your `reaction-light` directory):
+Once you pulled the last Docker image, you can run the container (replacing the `/path/to/reaction-light` strings with the location of your `reaction-light` directory and replacing `INSERT_YOUR_TOKEN` with your Discord Bot Token):
 ```shell
 docker run -d \
   --name reaction-light \
   --restart always \
   -v /path/to/reaction-light/files:/bot/files \
   -v /path/to/reaction-light/config.ini:/bot/config.ini \
+  -e 'TOKEN'='INSERT_YOUR_TOKEN'
   ghcr.io/eibex/reaction-light:latest
 ```
 
 Now the bot should be up and running. Run `rl!admin @Role` to give users with that role permission to create reaction-role messages (even administrators need it). You need to be a server administrator to use this command.
 
 ## Unraid
-Create a "config.ini" file in your Reaction Light appdata directory using the terminal and give it proper permissions (change the directory location if needed):
-```shell
-mkdir -p /mnt/user/appdata/reaction-light/files
-nano /mnt/user/appdata/reaction-light/config.ini
-```
+Insert the Discord Bot Token you have just obtained in the `Discord Bot Token` field. You only need to specify this field on the bot's first run.
 
-Paste in the opened window the following content:
-```config
-[server]
-token = INSERT_YOUR_TOKEN
-name = Reaction Light
-system_channel =
-logo = https://raw.githubusercontent.com/eibex/unraid-templates/master/logos/reactionlight.png
-colour = 0xffff00
-language = en-gb
-```
-Replace `INSERT_YOUR_TOKEN` with the token you generated beforehand. You can change the bot's name and embed's logo (not to be mistaken with the bot's avatar) by replacing the values accordingly. Exit the editor with `CTRL+X` and save it by typing `Y` followed by `ENTER`.
+It is generally recommended to replace `/mnt/user/appdata` with `/mnt/cache/appdata` (or what your pool name is for appdata if it is not `cache`) to improve performance/reduce resource consumption.
 
-Now install the bot via Unraid.
+You can change the bot's name and embed's logo (not to be mistaken with the bot's avatar) by manually editing the values in `appdata/reaction-light/config/config.ini`.
 
 ## Git
 Clone the repository using:
