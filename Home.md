@@ -48,7 +48,7 @@ Now the bot should be up and running. Run `rl!admin @Role` to give users with th
 ## Unraid
 Insert the Discord Bot Token you have just obtained in the `Discord Bot Token` field. You only need to specify this field on the bot's first run.
 
-It is generally recommended to replace `/mnt/user/appdata` with `/mnt/cache/appdata` (or what your pool name is for appdata if it is not `cache`) to improve performance/reduce resource consumption.
+It is generally recommended to replace `/mnt/user/appdata` with `/mnt/cache/appdata` (or what your pool name is for appdata if it is not `cache`) to improve performance/reduce resource consumption (only do this if you are comfortable making these changes yourself knowing your own setup).
 
 You can change the bot's name and embed's logo (not to be mistaken with the bot's avatar) by manually editing the values in `appdata/reaction-light/config/config.ini`.
 
